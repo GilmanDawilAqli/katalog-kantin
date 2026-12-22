@@ -30,6 +30,22 @@
                     </div>
                 </div>
    
+                <!-- Tombol Chat Penjual (Hanya tampil jika stan memiliki nomor WA) -->
+                @if ($stand->whatsapp_url)
+                    <div class="mt-3 pt-3 border-t border-surface-container flex items-center justify-between gap-3">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant">
+                            Ingin cek ketersediaan menu?
+                        </span>
+                        <a href="{{ $stand->whatsapp_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-fixed text-on-primary-fixed hover:bg-primary hover:text-on-primary font-label-lg text-label-lg transition-colors shrink-0">
+                            <span class="material-symbols-outlined text-[18px]">chat</span>
+                            <span>Chat Penjual</span>
+                        </a>
+                    </div>
+                @endif
+
                 <div class="mt-space-md pt-space-sm flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-3 py-2 rounded-lg">
                     <div class="flex items-center gap-1.5 min-w-0 pr-2">
                         <span class="material-symbols-outlined text-[16px] text-tertiary shrink-0">restaurant</span>

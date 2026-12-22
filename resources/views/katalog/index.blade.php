@@ -101,10 +101,45 @@
     </div>
 </main>
 
-<footer class="pb-space-xl px-gutter text-center">
-    <p class="font-label-sm text-label-sm text-outline">
-        Katalog Informasi Resmi • Kantin Universitas
-    </p>
+<!-- Floating Action Button (Survei Kelayakan Proyek) -->
+@if (config('kantin.survey_url'))
+    <div id="survey-fab" class="fixed bottom-5 right-4 z-40 flex items-center gap-1.5">
+        <a href="{{ config('kantin.survey_url') }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="group flex items-center gap-2 pl-3.5 pr-4 py-2.5 rounded-full bg-primary text-on-primary shadow-[0_6px_20px_rgba(13,120,87,0.28)] hover:bg-primary-container active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[20px]">rate_review</span>
+            <span class="font-label-lg text-label-lg tracking-tight">Isi Survei Web</span>
+        </a>
+        <button type="button"
+                onclick="document.getElementById('survey-fab').classList.add('hidden')"
+                aria-label="Tutup tombol survei"
+                title="Sembunyikan sementara"
+                class="w-7 h-7 rounded-full bg-surface-container-lowest/90 text-outline hover:text-on-surface shadow-sm flex items-center justify-center backdrop-blur-md transition-colors">
+            <span class="material-symbols-outlined text-[15px]">close</span>
+        </button>
+    </div>
+@endif
+
+<!-- Footer Halaman Utama -->
+<footer class="pb-24 pt-4 px-gutter text-center max-w-[720px] mx-auto w-full">
+    <div class="p-4 rounded-2xl bg-surface-container-low/80 flex flex-col items-center gap-2">
+        <p class="font-body-sm text-body-sm text-on-surface-variant">
+            Bantu pengembangan <strong>SIMENKA</strong> dengan mengisi kuesioner singkat evaluasi kelayakan sistem.
+        </p>
+        @if (config('kantin.survey_url'))
+            <a href="{{ config('kantin.survey_url') }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:underline">
+                <span>Buka Formulir Survei Kelayakan</span>
+                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            </a>
+        @endif
+        <p class="font-label-sm text-label-sm text-outline mt-1">
+            Katalog Informasi Resmi • Kantin Universitas
+        </p>
+    </div>
 </footer>
 
 <script>

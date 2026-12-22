@@ -27,6 +27,7 @@ class AdminController extends Controller
     {
         $data = $request->validate([
             'nama_stan' => 'required|string|max:255',
+            'no_wa' => 'nullable|string|max:20',
             'deskripsi' => 'required|string|max:255',
             'kategori_utama' => 'required|string',
             'label_tag' => 'required|string|max:255',
@@ -51,6 +52,7 @@ class AdminController extends Controller
     {
         $data = $request->validate([
             'nama_stan' => 'required|string|max:255',
+            'no_wa' => 'nullable|string|max:20',
             'deskripsi' => 'required|string|max:255',
             'kategori_utama' => 'required|string',
             'label_tag' => 'required|string|max:255',
@@ -105,6 +107,7 @@ class AdminController extends Controller
     {
         $data = $request->validate([
             'nama_menu' => 'required|string|max:255',
+            'no_wa' => 'nullable|string|max:20',
             'kategori' => 'required|string',
             'label_tag' => 'nullable|string|max:255',
             'harga' => 'required|integer|min:0',
@@ -131,6 +134,7 @@ class AdminController extends Controller
     {
         $data = $request->validate([
             'nama_menu' => 'required|string|max:255',
+            'no_wa' => 'nullable|string|max:20',
             'kategori' => 'required|string',
             'label_tag' => 'nullable|string|max:255',
             'harga' => 'required|integer|min:0',

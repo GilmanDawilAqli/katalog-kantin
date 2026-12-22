@@ -31,4 +31,22 @@ class Stand extends Model
 
         return array_values(array_filter(array_map('trim', explode(',', $this->label_tag))));
     }
+
+    public function getWhatsappUrlAttribute(): ?string
+    {
+        if (empty($this->no_wa)) {
+            return null;
+        }
+
+        $nomor = preg_replace('/[^0-9]/', '', $this->no_wa);
+
+        // Ubah awalan 0 menjadi 62 (format internasional WhatsApp)
+        if (str_starts_with($nomor, '0')) {
+            $nomor = '62' . substr($nomor, 1);
+        }
+
+        $pesan = urlencode("Halo {$this->nama_stan}, saya melihat daftar menu di Katalog Kantin dan ingin menanyakan ketersediaan menu.");
+
+        return "https://wa.me/{$nomor}?text={$pesan}";
+    }
 }

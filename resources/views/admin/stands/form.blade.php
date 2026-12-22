@@ -61,6 +61,20 @@
             @error('deskripsi') <span class="text-xs text-error block mt-1">{{ $message }}</span> @enderror
         </div>
 
+        <!-- Nomor WhatsApp Penjual -->
+        <div>
+            <label class="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                Nomor WhatsApp Penjual <span class="font-normal text-outline text-xs">(Opsional, untuk tombol Chat Penjual)</span>
+            </label>
+            <input type="tel" name="no_wa" value="{{ old('no_wa', $stand->no_wa ?? '') }}"
+                placeholder="Contoh: 081234567890"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/30 transition-all">
+            <p class="font-label-sm text-label-sm text-outline mt-1">
+                Gunakan format 08... atau 628... Jika dikosongkan, tombol Chat Penjual tidak akan ditampilkan pada stan ini.
+            </p>
+            @error('no_wa') <span class="text-xs text-error block mt-1">{{ $message }}</span> @enderror
+        </div>
+
         <!-- Kategori Utama -->
         <div>
             <label class="block font-label-lg text-label-lg text-on-surface mb-1.5">Kategori Utama Stan</label>

@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Melindungi file sensitif agar tidak bisa dibuka lewat browser
+    <FilesMatch "^(\.env|composer\.(json|lock)|package(-lock)?\.json|artisan)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+
+    # Mengarahkan akses halaman utama langsung ke public/index.php
+    RewriteRule ^$ public/index.php [L]
+
+    # Mengarahkan seluruh permintaan lainnya ke folder public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
