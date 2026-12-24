@@ -1,61 +1,92 @@
 @extends('layouts.app')
 
-@section('title', 'Login Admin - Katalog Kantin')
+@section('title', 'Login Admin — SIMENKA')
 
 @section('content')
-<main class="flex-1 flex flex-col items-center justify-center px-gutter py-12 bg-surface min-h-screen">
-    <div class="w-full max-w-[400px] bg-surface-container-lowest rounded-2xl p-space-xl shadow-sm">
-        <div class="flex flex-col items-center text-center mb-6">
-            <div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center mb-3 shadow-sm">
-                <span class="material-symbols-outlined text-[26px]">admin_panel_settings</span>
+<main class="flex-1 flex flex-col items-center justify-center px-gutter py-12 bg-paper min-h-dvh">
+    <div class="w-full max-w-sm bg-paper-card border border-paper-line rounded-card p-6 sm:p-7">
+        <div class="mb-6 text-center">
+            <div class="inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-chili shrink-0" aria-hidden="true"></span>
+                <h1 class="font-display text-[24px] font-bold tracking-tight text-ink leading-none">SIMENKA</h1>
             </div>
-            <h1 class="font-headline-md text-headline-md text-on-surface">Admin Panel Kantin</h1>
-            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                Masuk untuk mengelola daftar stan dan katalog menu
+            <p class="text-[12.5px] font-medium text-ink-subtle mt-2">
+                Panel Admin · Kantin Lantai 1
             </p>
         </div>
 
         @if ($errors->any())
-            <div class="mb-4 p-3 rounded-xl bg-error-container text-on-error-container text-xs font-medium flex items-center gap-2">
-                <span class="material-symbols-outlined text-[18px]">error</span>
+            <div class="mb-4 px-3.5 py-2.5 rounded-control bg-chili-soft border border-chili/25 text-chili-ink text-[12.5px] font-medium flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] shrink-0">error</span>
                 <span>{{ $errors->first() }}</span>
             </div>
         @endif
 
         <form action="{{ route('login.post') }}" method="POST" class="flex flex-col gap-4">
             @csrf
+
             <div>
-                <label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="email">Email Admin</label>
-                <input type="email" id="email" name="email" value="{{ old('email', 'admin@kantin.test') }}" required autofocus
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/30 transition-all"
-                       placeholder="admin@kantin.test">
+                <label class="block text-[13px] font-medium text-ink mb-1.5" for="email">Email Admin</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       value="{{ old('email', 'admin@kantin.test') }}"
+                       required
+                       autofocus
+                       placeholder="admin@kantin.test"
+                       class="w-full px-3.5 py-2.5 rounded-control bg-paper-card border border-paper-line focus:border-ink text-[14px] text-ink placeholder:text-ink-subtle outline-none transition-colors">
             </div>
 
             <div>
-                <label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="password">Kata Sandi</label>
-                <input type="password" id="password" name="password" required
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/30 transition-all"
-                       placeholder="••••••••">
+                <label class="block text-[13px] font-medium text-ink mb-1.5" for="password">Kata Sandi</label>
+                <div class="relative">
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           required
+                           placeholder="Masukkan kata sandi"
+                           class="w-full pl-3.5 pr-11 py-2.5 rounded-control bg-paper-card border border-paper-line focus:border-ink text-[14px] text-ink placeholder:text-ink-subtle outline-none transition-colors">
+                    <button type="button"
+                            onclick="togglePassword(this)"
+                            aria-label="Tampilkan kata sandi"
+                            class="absolute inset-y-0 right-0 px-3 flex items-center text-ink-subtle hover:text-ink transition-colors">
+                        <span class="material-symbols-outlined text-[19px]">visibility</span>
+                    </button>
+                </div>
             </div>
 
-            <div class="flex items-center justify-between text-xs text-on-surface-variant">
-                <label class="inline-flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" name="remember" class="rounded text-primary focus:ring-primary">
+            <div class="flex items-center text-[12.5px] text-ink-muted">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox" name="remember" class="w-4 h-4 rounded border-paper-line accent-ink">
                     <span>Ingat sesi login</span>
                 </label>
             </div>
 
-            <button type="submit" class="w-full py-3 mt-1 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary-container transition-colors">
-                Masuk ke Dashboard
+            <button type="submit"
+                    class="w-full py-2.5 mt-1 rounded-control bg-chili hover:bg-chili-dark text-paper-card text-[14px] font-semibold transition-colors">
+                Masuk ke Panel Admin
             </button>
         </form>
 
-        <div class="mt-6 pt-4 border-t border-surface-container text-center">
-            <a href="{{ route('katalog.index') }}" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:underline">
+        <div class="mt-6 pt-4 border-t border-dashed border-paper-line text-center">
+            <a href="{{ route('katalog.index') }}"
+               class="inline-flex items-center gap-1 text-[12.5px] font-medium text-ink-muted hover:text-chili transition-colors">
                 <span class="material-symbols-outlined text-[16px]">arrow_back</span>
-                <span>Kembali ke Halaman Katalog Pengunjung</span>
+                <span>Kembali ke Katalog Pengunjung</span>
             </a>
         </div>
     </div>
 </main>
+
+<script>
+    function togglePassword(btn) {
+        const input = document.getElementById('password');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (!input || !icon) return;
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        btn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+    }
+</script>
 @endsection

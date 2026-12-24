@@ -2,125 +2,180 @@
 <html lang="id">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>@yield('title', 'Katalog Kantin Kampus')</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>@yield('title', 'SIMENKA — Katalog Kantin Lantai 1')</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script id="tailwind-config">
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        "surface-container-highest": "#dce4df",
-                        "on-primary-fixed": "#002115",
-                        "secondary": "#a33e00",
-                        "secondary-fixed-dim": "#ffb596",
-                        "on-tertiary-container": "#90ffd4",
-                        "surface-bright": "#f3fbf6",
-                        "surface-container-high": "#e2eae5",
-                        "inverse-primary": "#7dd8b1",
-                        "on-secondary-fixed-variant": "#7c2e00",
-                        "surface-container-low": "#edf6f0",
-                        "inverse-surface": "#2a322f",
-                        "primary": "#005d42",
-                        "surface-tint": "#006c4d",
-                        "secondary-container": "#ff7a37",
-                        "surface-variant": "#dce4df",
-                        "on-tertiary-fixed": "#002116",
-                        "on-error-container": "#93000a",
-                        "error-container": "#ffdad6",
-                        "primary-container": "#0d7857",
-                        "on-secondary": "#ffffff",
-                        "outline-variant": "#bec9c1",
-                        "on-tertiary-fixed-variant": "#00513c",
-                        "on-secondary-fixed": "#360f00",
-                        "tertiary-fixed": "#7af9cb",
-                        "surface-dim": "#d3dcd7",
-                        "secondary-fixed": "#ffdbcd",
-                        "on-background": "#151d1a",
-                        "on-primary": "#ffffff",
-                        "outline": "#6e7a73",
-                        "tertiary-fixed-dim": "#5cdcb0",
-                        "on-secondary-container": "#632300",
-                        "on-primary-fixed-variant": "#005139",
-                        "on-error": "#ffffff",
-                        "inverse-on-surface": "#eaf3ee",
-                        "surface": "#f3fbf6",
-                        "on-surface": "#151d1a",
-                        "error": "#ba1a1a",
-                        "surface-container": "#e7f0eb",
-                        "on-surface-variant": "#3e4943",
-                        "on-primary-container": "#a1fdd3",
-                        "primary-fixed": "#99f5cc",
-                        "surface-container-lowest": "#ffffff",
-                        "on-tertiary": "#ffffff",
-                        "primary-fixed-dim": "#7dd8b1",
-                        "tertiary": "#005d45",
-                        "background": "#f3fbf6",
-                        "tertiary-container": "#00785a"
+                        // Token utama SIMENKA (Kertas Menu Kantin Modern)
+                        paper: {
+                            DEFAULT: '#FAF6EE', // Latar utama krem kertas menu
+                            card: '#FFFDF8',    // Permukaan kartu, modal, input, tabel
+                            muted: '#F2EADB',   // Chip netral, header tabel, tombol tutup
+                            line: '#DDD1BC',    // Border halus 1px & garis putus-putus
+                            strong: '#C7B79C',  // Border tegas / hover
+                        },
+                        ink: {
+                            DEFAULT: '#221F1C', // Teks utama dark charcoal
+                            muted: '#5B534A',   // Deskripsi sekunder
+                            subtle: '#7A7065',  // Metadata, placeholder, catatan kaki
+                        },
+                        chili: {
+                            DEFAULT: '#B84028', // Harga Rp, aksen titik logo, CTA hapus/error
+                            dark: '#94301C',    // Hover / active chili
+                            soft: '#F7E3DD',    // Tint tag pedas/panas & kotak error
+                            ink: '#7D2414',     // Teks di atas chili-soft
+                        },
+                        mustard: {
+                            DEFAULT: '#D99B26', // Filter aktif (pasangkan dengan teks ink)
+                            soft: '#FBF0D3',    // Tint tag dingin/hangat/manis/harga
+                            ink: '#6B4800',     // Teks kontras tinggi di atas mustard-soft
+                        },
+                        daun: {
+                            DEFAULT: '#234B32', // CTA WhatsApp Chat Penjual & sukses
+                            dark: '#183623',    // Hover / active CTA WhatsApp
+                            soft: '#E3EFE7',    // Badge WA aktif / flash sukses admin
+                            ink: '#163321',     // Teks kontras tinggi di atas daun-soft
+                        },
+
+                        // Alias kompatibilitas untuk halaman admin/login yang belum dimigrasi
+                        "background": "#FAF6EE",
+                        "surface": "#FAF6EE",
+                        "surface-bright": "#FFFDF8",
+                        "surface-dim": "#EDE4D5",
+                        "surface-variant": "#EDE4D5",
+                        "surface-container-lowest": "#FFFDF8",
+                        "surface-container-low": "#F5EFE4",
+                        "surface-container": "#F2EADB",
+                        "surface-container-high": "#EAE0CE",
+                        "surface-container-highest": "#E1D5C0",
+                        "on-background": "#221F1C",
+                        "on-surface": "#221F1C",
+                        "on-surface-variant": "#5B534A",
+                        "outline": "#7A7065",
+                        "outline-variant": "#DDD1BC",
+                        "primary": "#B84028",
+                        "primary-container": "#94301C",
+                        "on-primary": "#FFFDF8",
+                        "primary-fixed": "#F7E3DD",
+                        "primary-fixed-dim": "#EBC4BA",
+                        "on-primary-fixed": "#7D2414",
+                        "on-primary-fixed-variant": "#94301C",
+                        "on-primary-container": "#FFFDF8",
+                        "secondary": "#6B4800",
+                        "secondary-container": "#D99B26",
+                        "on-secondary": "#221F1C",
+                        "secondary-fixed": "#FBF0D3",
+                        "secondary-fixed-dim": "#EBD08A",
+                        "on-secondary-fixed": "#6B4800",
+                        "on-secondary-fixed-variant": "#543800",
+                        "on-secondary-container": "#221F1C",
+                        "tertiary": "#234B32",
+                        "tertiary-container": "#183623",
+                        "on-tertiary": "#FFFDF8",
+                        "tertiary-fixed": "#E3EFE7",
+                        "tertiary-fixed-dim": "#B8D6C3",
+                        "on-tertiary-fixed": "#163321",
+                        "on-tertiary-fixed-variant": "#234B32",
+                        "on-tertiary-container": "#FFFDF8",
+                        "error": "#B84028",
+                        "error-container": "#F7E3DD",
+                        "on-error": "#FFFDF8",
+                        "on-error-container": "#7D2414",
+                        "inverse-surface": "#221F1C",
+                        "inverse-on-surface": "#FAF6EE",
+                        "inverse-primary": "#EBC4BA",
+                        "surface-tint": "#B84028"
+                    },
+                    fontFamily: {
+                        display: ['"Fraunces"', 'Georgia', 'serif'],
+                        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        // Alias kompatibilitas
+                        "display-lg": ['"Fraunces"', 'Georgia', 'serif'],
+                        "display-lg-mobile": ['"Fraunces"', 'Georgia', 'serif'],
+                        "headline-lg": ['"Fraunces"', 'Georgia', 'serif'],
+                        "headline-lg-mobile": ['"Fraunces"', 'Georgia', 'serif'],
+                        "headline-md": ['"Fraunces"', 'Georgia', 'serif'],
+                        "headline-sm": ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        "title-md": ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        "body-lg": ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        "body-md": ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        "body-sm": ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        "label-lg": ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        "label-md": ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        "label-sm": ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        "price-display": ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'page-title': ['1.5rem', { lineHeight: '1.875rem', letterSpacing: '-0.02em', fontWeight: '700' }],
+                        'section-title': ['1.125rem', { lineHeight: '1.5rem', letterSpacing: '-0.015em', fontWeight: '600' }],
+                        'item-title': ['0.9375rem', { lineHeight: '1.25rem', fontWeight: '600' }],
+                        'price': ['1rem', { lineHeight: '1.25rem', letterSpacing: '-0.01em', fontWeight: '700' }],
+                        'body': ['0.875rem', { lineHeight: '1.3125rem', fontWeight: '400' }],
+                        'meta': ['0.75rem', { lineHeight: '1rem', fontWeight: '500' }],
+                        'tag': ['0.6875rem', { lineHeight: '0.875rem', letterSpacing: '0.01em', fontWeight: '600' }],
+                        // Alias kompatibilitas
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+                        "headline-md": ["19px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-sm": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+                        "title-md": ["15px", { "lineHeight": "21px", "fontWeight": "600" }],
+                        "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["12.5px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+                        "label-md": ["11.5px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "15px", "fontWeight": "500" }],
+                        "price-display": ["16px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                    },
+                    spacing: {
+                        gutter: '1rem',
+                        card: '0.875rem',
+                        section: '1.25rem',
+                        // Alias kompatibilitas
+                        "gutter-sm": "0.75rem",
+                        "margin": "1rem",
+                        "margin-md": "1.5rem",
+                        "margin-lg": "2rem",
+                        "space-2xs": "0.125rem",
+                        "space-xs": "0.25rem",
+                        "space-sm": "0.5rem",
+                        "space-md": "0.75rem",
+                        "space-lg": "1rem",
+                        "space-xl": "1.5rem",
+                        "space-2xl": "2rem",
+                        "space-3xl": "3rem",
+                    },
+                    maxWidth: {
+                        app: '720px',
                     },
                     borderRadius: {
+                        card: '0.75rem',
+                        media: '0.5rem',
+                        control: '0.625rem',
+                        chip: '9999px',
                         "DEFAULT": "0.25rem",
                         "lg": "0.5rem",
                         "xl": "0.75rem",
-                        "full": "9999px"
+                        "full": "9999px",
                     },
-                    spacing: {
-                        "gutter": "1rem",
-                        "space-xl": "1.5rem",
-                        "margin-lg": "2rem",
-                        "margin": "1rem",
-                        "space-xs": "0.25rem",
-                        "space-sm": "0.5rem",
-                        "space-3xl": "3rem",
-                        "space-2xl": "2rem",
-                        "gutter-sm": "0.75rem",
-                        "space-2xs": "0.125rem",
-                        "space-lg": "1rem",
-                        "margin-md": "1.5rem",
-                        "space-md": "0.75rem"
+                    boxShadow: {
+                        modal: '0 12px 32px rgba(34, 31, 28, 0.16)',
+                        none: 'none',
                     },
-                    fontFamily: {
-                        "sans": ["Plus Jakarta Sans", "sans-serif"],
-                        "headline-lg": ["Plus Jakarta Sans"],
-                        "label-sm": ["Plus Jakarta Sans"],
-                        "body-lg": ["Plus Jakarta Sans"],
-                        "headline-sm": ["Plus Jakarta Sans"],
-                        "label-lg": ["Plus Jakarta Sans"],
-                        "display-lg": ["Plus Jakarta Sans"],
-                        "headline-lg-mobile": ["Plus Jakarta Sans"],
-                        "body-sm": ["Plus Jakarta Sans"],
-                        "headline-md": ["Plus Jakarta Sans"],
-                        "price-display": ["Plus Jakarta Sans"],
-                        "title-md": ["Plus Jakarta Sans"],
-                        "display-lg-mobile": ["Plus Jakarta Sans"],
-                        "body-md": ["Plus Jakarta Sans"],
-                        "label-md": ["Plus Jakarta Sans"]
-                    },
-                    fontSize: {
-                        "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
-                        "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
-                        "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
-                        "headline-sm": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
-                        "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
-                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "headline-lg-mobile": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
-                        "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
-                        "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                        "price-display": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
-                        "title-md": ["15px", { "lineHeight": "22px", "fontWeight": "600" }],
-                        "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "body-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
-                        "label-md": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }]
-                    }
-                }
-            }
+                },
+            },
         };
     </script>
     <style>
@@ -128,10 +183,14 @@
         body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
         .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
         .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
-        ::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 20;
+        }
     </style>
 </head>
-<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary-fixed selection:text-on-primary-fixed">
+<body class="bg-paper text-ink font-sans text-body antialiased min-h-dvh flex flex-col selection:bg-mustard-soft selection:text-ink">
     @yield('content')
 </body>
 </html>

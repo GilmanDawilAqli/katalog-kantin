@@ -1,195 +1,274 @@
 @extends('layouts.app')
 
-@section('title', $stand->nama_stan . ' - Katalog Kantin')
+@section('title', $stand->nama_stan . ' — SIMENKA')
 
 @section('content')
-<header class="fixed top-0 w-full z-40 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-    <div class="h-14 px-gutter flex items-center justify-between max-w-[720px] mx-auto">
-        <a aria-label="Kembali" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface active:bg-surface-container-high transition-colors" href="{{ route('katalog.index') }}">
-            <span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+<!-- Top Bar -->
+<header class="fixed top-0 inset-x-0 z-40 pt-safe bg-paper/95 backdrop-blur-md border-b border-paper-line">
+    <div class="h-14 px-gutter flex items-center justify-between max-w-app mx-auto">
+        <a aria-label="Kembali"
+           class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-ink hover:bg-paper-muted active:bg-paper-line/50 transition-colors shrink-0"
+           href="{{ route('katalog.index') }}">
+            <span class="material-symbols-outlined text-[22px]">arrow_back_ios_new</span>
         </a>
-        <h1 class="font-headline-sm text-headline-sm text-on-surface truncate flex-1 text-center px-space-xs">{{ $stand->nama_stan }}</h1>
-        <div aria-hidden="true" class="w-11 h-11 shrink-0"></div>
+        <h1 class="font-display text-[16px] font-bold text-ink truncate flex-1 text-center px-2">
+            {{ $stand->nama_stan }}
+        </h1>
+        <div aria-hidden="true" class="w-10 h-10 shrink-0"></div>
     </div>
 </header>
 
-<main class="flex-1 flex flex-col relative w-full max-w-[720px] mx-auto pt-14 pb-safe bg-surface min-h-screen">
-    <div class="flex flex-col w-full pb-10">
-        <!-- Vendor Header Information Card -->
-        <section class="px-gutter pt-space-md">
-            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
-                <div class="flex items-start justify-between gap-space-sm mb-space-xs">
-                    <div class="flex-1 min-w-0">
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-md text-label-md mb-1.5">
-                            <span class="material-symbols-outlined text-[14px]">verified</span>
-                            Mitra Resmi Kampus
-                        </span>
-                        <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate">
-                            {{ $stand->nama_stan }}
-                        </h2>
-                    </div>
-                </div>
-   
-                <!-- Tombol Chat Penjual (Hanya tampil jika stan memiliki nomor WA) -->
+<main class="flex-1 flex flex-col relative w-full max-w-app mx-auto pt-14 pb-safe bg-paper min-h-dvh">
+    <div class="flex flex-col w-full pb-12">
+        <!-- Kartu Identitas Stan -->
+        <section class="px-gutter pt-4">
+            <div class="bg-paper-card border border-paper-line rounded-card p-4">
+                <h2 class="font-display text-[22px] font-bold text-ink leading-tight tracking-tight">
+                    {{ $stand->nama_stan }}
+                </h2>
+
+                @if (trim((string) $stand->deskripsi) !== '')
+                    <p class="mt-1.5 text-[13px] text-ink-muted leading-relaxed">
+                        {{ $stand->deskripsi }}
+                    </p>
+                @endif
+
                 @if ($stand->whatsapp_url)
-                    <div class="mt-3 pt-3 border-t border-surface-container flex items-center justify-between gap-3">
-                        <span class="font-label-sm text-label-sm text-on-surface-variant">
-                            Ingin cek ketersediaan menu?
+                    <div class="mt-3.5 pt-3.5 border-t border-dashed border-paper-line flex items-center justify-between gap-3">
+                        <span class="text-[12.5px] text-ink-muted leading-snug">
+                            Cek ketersediaan menu via WhatsApp
                         </span>
                         <a href="{{ $stand->whatsapp_url }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-fixed text-on-primary-fixed hover:bg-primary hover:text-on-primary font-label-lg text-label-lg transition-colors shrink-0">
-                            <span class="material-symbols-outlined text-[18px]">chat</span>
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-control bg-daun hover:bg-daun-dark text-paper-card text-[12.5px] font-semibold transition-colors shrink-0">
+                            <span class="material-symbols-outlined text-[17px]">chat</span>
                             <span>Chat Penjual</span>
                         </a>
                     </div>
                 @endif
-
-                <div class="mt-space-md pt-space-sm flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-3 py-2 rounded-lg">
-                    <div class="flex items-center gap-1.5 min-w-0 pr-2">
-                        <span class="material-symbols-outlined text-[16px] text-tertiary shrink-0">restaurant</span>
-                        <span class="truncate">{{ $stand->deskripsi }}</span>
-                    </div>
-                    <span class="text-primary font-medium shrink-0">Buka Katalog</span>
-                </div>
             </div>
         </section>
 
-        <!-- Filter Rail -->
-        <div class="flex items-center gap-2 overflow-x-auto px-gutter no-scrollbar py-1">
-            <button class="filter-chip shrink-0 px-4 py-2 rounded-full font-label-lg text-label-lg bg-primary text-on-primary shadow-sm transition-all" onclick="filterCatalog(this, 'all')" type="button">
-                Semua
-            </button>
-            @foreach (config('kantin.menu_kategori', []) as $katFilter)
-                <button class="filter-chip shrink-0 px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="filterCatalog(this, '{{ \Illuminate\Support\Str::slug($katFilter) }}')" type="button">
-                    {{ $katFilter }}
-                </button>
-            @endforeach
+        <!-- Filter Tag Dinamis Khusus Menu Stan Ini -->
+        @if ($availableTags->isNotEmpty())
+            <section class="relative w-full px-gutter mt-4">
+                <div id="menu-filter-bar"
+                     data-initial-filter="{{ $activeFilter ?? 'all' }}"
+                     class="flex items-center gap-2 overflow-x-auto no-scrollbar pr-8 py-1 scroll-smooth">
+                    <button type="button"
+                            data-filter="all"
+                            aria-pressed="true"
+                            class="menu-filter-chip flex-shrink-0 px-3.5 py-2 rounded-chip border border-mustard bg-mustard text-ink text-[12.5px] font-semibold transition-colors">
+                        Semua
+                    </button>
+
+                    @foreach ($availableTags as $tag)
+                        <button type="button"
+                                data-filter="{{ $tag['key'] }}"
+                                aria-pressed="false"
+                                class="menu-filter-chip flex-shrink-0 px-3.5 py-2 rounded-chip border border-paper-line bg-paper-card text-ink-muted text-[12.5px] font-medium hover:border-paper-strong transition-colors">
+                            {{ $tag['label'] }}
+                        </button>
+                    @endforeach
+                </div>
+                <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-4 w-10 bg-gradient-to-l from-paper via-paper/80 to-transparent"></div>
+            </section>
+        @endif
+
+        <!-- Header Seksi Daftar Menu -->
+        <div class="px-gutter mt-5">
+            <div class="flex items-baseline justify-between pb-2.5 border-b border-dashed border-paper-line">
+                <h2 class="font-display text-[18px] font-bold text-ink tracking-tight">Menu Tersedia</h2>
+                <span id="menu-counter" class="text-[12px] font-medium text-ink-subtle tabular-nums">{{ $stand->menus->count() }} menu</span>
+            </div>
         </div>
 
-        <!-- Catalog Menu List Section -->
-        <section aria-label="Daftar Menu" class="px-gutter mt-space-lg flex flex-col gap-space-md" id="menu-container">
+        <!-- Daftar Menu Stan -->
+        <section aria-label="Daftar Menu" class="px-gutter mt-3 flex flex-col gap-3" id="menu-container">
             @foreach ($stand->menus as $menu)
-               @php
+                @php
                     $fotoUrl = $menu->foto_url;
-                    $deskripsiMenu = $menu->deskripsi ?: 'Tidak ada deskripsi tambahan untuk menu ini.';
+                    $deskripsiAsli = trim((string) $menu->deskripsi);
                     $hargaFormatted = 'Rp ' . number_format($menu->harga, 0, ',', '.');
-                    $kategoriList = array_filter(array_map('trim', explode(',', $menu->kategori)));
-                    $kategoriSlugs = collect($kategoriList)->map(fn($k) => \Illuminate\Support\Str::slug($k))->implode(' ');
+                    $kategoriList = array_values(array_filter(array_map('trim', explode(',', (string) $menu->kategori))));
+                    $kategoriSlugs = collect($kategoriList)->map(fn ($k) => \Illuminate\Support\Str::slug($k))->implode(' ');
+                    $menuTagKeys = $menuTagMap[$menu->id] ?? [];
+
+                    // Pisahkan kategori utama (non-harga) dari tag rentang harga seperti "< Rp 10.000"
+                    $realKategoriList = collect($kategoriList)
+                        ->reject(fn ($k) => str_contains(strtolower($k), 'rp'))
+                        ->values()
+                        ->all();
+
+                    $displayKategoriList = !empty($realKategoriList) ? $realKategoriList : $kategoriList;
+                    $normalizedDisplayKategori = array_map('strtolower', $displayKategoriList);
+
+                    $allTagLabels = collect($menu->tags ?? [])
+                        ->merge($kategoriList)
+                        ->map(fn ($t) => trim((string) $t))
+                        ->filter()
+                        ->unique(fn ($t) => strtolower($t))
+                        ->values();
+
+                    // Tag tambahan untuk modal (tanpa mengulang kategori utama; tag harga diurutkan paling akhir)
+                    $modalTagLabels = $allTagLabels
+                        ->reject(fn ($t) => in_array(strtolower($t), $normalizedDisplayKategori, true))
+                        ->sortBy(fn ($t) => str_contains(strtolower($t), 'rp') ? 1 : 0)
+                        ->values();
+
+                    // Pada kartu, tampilkan kategori utama + maks 2 tag non-harga (prioritas pedas/panas)
+                    $primaryKategoriLabel = $displayKategoriList[0] ?? '';
+                    $extraCardTags = $modalTagLabels
+                        ->reject(fn ($t) => str_contains(strtolower($t), 'rp'))
+                        ->sortBy(function ($t) {
+                            $lower = strtolower($t);
+                            return (str_contains($lower, 'pedas') || str_contains($lower, 'panas')) ? 0 : 1;
+                        })
+                        ->values()
+                        ->take(2);
                 @endphp
 
                 <article onclick="openMenuModal(this)"
-                        role="button"
-                        tabindex="0"
-                        data-category="{{ $kategoriSlugs }}"
-                        data-nama="{{ $menu->nama_menu }}"
-                        data-kategori-label="{{ $menu->kategori }}"
-                        data-deskripsi="{{ $deskripsiMenu }}"
-                        data-harga="{{ $hargaFormatted }}"
-                        data-foto="{{ $fotoUrl }}"
-                        class="menu-card group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-[0_6px_16px_rgba(13,120,87,0.08)] active:scale-[0.99] transition-all cursor-pointer flex items-center gap-space-md">
-                    
-                    <div class="w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container-high">
-                        <img alt="{{ $menu->nama_menu }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="{{ $fotoUrl }}">
+                         onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMenuModal(this); }"
+                         role="button"
+                         tabindex="0"
+                         data-tags="{{ implode('|', $menuTagKeys) }}"
+                        data-kategori-label="{{ implode(' · ', $displayKategoriList) }}""
+                         data-nama="{{ $menu->nama_menu }}"
+                         data-kategori-label="{{ implode(' · ', $kategoriList) }}"
+                         data-tags-label="{{ $modalTagLabels->implode('|') }}"
+                         data-deskripsi="{{ $deskripsiAsli }}"
+                         data-harga="{{ $hargaFormatted }}"
+                         data-foto="{{ $fotoUrl }}"
+                         class="menu-card group bg-paper-card border border-paper-line hover:border-paper-strong active:bg-paper-muted/50 rounded-card p-3.5 transition-colors cursor-pointer flex items-start gap-3">
+
+                    <div class="w-20 h-20 shrink-0 rounded-media overflow-hidden bg-paper-muted border border-paper-line">
+                        <img alt="{{ $menu->nama_menu }}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                             src="{{ $fotoUrl }}">
                     </div>
-                    
-                    <div class="flex flex-col justify-between flex-1 min-w-0 h-24 py-0.5">
-                        <div>
-                            <div class="flex items-center justify-between gap-1.5 mb-1">
-                                <div class="flex flex-wrap items-center gap-1 min-w-0">
-                                    @foreach ($kategoriList as $katBadge)
-                                        <span class="inline-block px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm">
-                                            {{ $katBadge }}
-                                        </span>
-                                    @endforeach
-                                    @foreach ($menu->tags as $mTag)
-                                        <span class="inline-block px-2 py-0.5 rounded-full {{ str_contains(strtolower($mTag), 'pedas') || str_contains(strtolower($mTag), 'panas') ? 'bg-secondary-fixed text-on-secondary-fixed' : 'bg-surface-container text-on-surface-variant' }} font-label-sm text-label-sm">
-                                            {{ $mTag }}
-                                        </span>
-                                    @endforeach
-                                </div>
-                                <span class="text-[11px] text-outline flex items-center gap-0.5 shrink-0">
-                                    <span>Detail</span>
-                                    <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                                </span>
-                            </div>
-                            <h3 class="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">
+
+                    <div class="flex flex-col flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-[15px] font-semibold text-ink leading-snug min-w-0 flex-1 group-hover:text-chili transition-colors">
                                 {{ $menu->nama_menu }}
                             </h3>
-                            <p class="font-body-sm text-body-sm text-on-surface-variant truncate">
-                                {{ $deskripsiMenu }}
-                            </p>
-                        </div>
-                        <div class="mt-auto">
-                            <span class="font-price-display text-price-display text-primary-container">
+                            <span class="text-[15px] font-bold text-chili tabular-nums shrink-0 whitespace-nowrap leading-snug">
                                 {{ $hargaFormatted }}
                             </span>
                         </div>
+
+                        @if ($deskripsiAsli !== '')
+                            <p class="text-[12.5px] text-ink-muted leading-snug line-clamp-2 mt-0.5">
+                                {{ $deskripsiAsli }}
+                            </p>
+                        @endif
+
+                        @if ($primaryKategoriLabel !== '' || $extraCardTags->isNotEmpty())
+                            <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                                @if ($primaryKategoriLabel !== '')
+                                    <span class="px-2 py-0.5 rounded bg-paper-muted text-ink-muted text-[11px] font-medium leading-tight">
+                                        {{ $primaryKategoriLabel }}
+                                    </span>
+                                @endif
+                                @foreach ($extraCardTags as $tagLabel)
+                                    @php
+                                        $lowerTag = strtolower($tagLabel);
+                                        $isSpicyOrHot = str_contains($lowerTag, 'pedas') || str_contains($lowerTag, 'panas');
+                                        $tagClass = $isSpicyOrHot
+                                            ? 'bg-chili-soft text-chili-ink'
+                                            : 'bg-mustard-soft text-mustard-ink';
+                                    @endphp
+                                    <span class="px-2 py-0.5 rounded {{ $tagClass }} text-[11px] font-semibold leading-tight">
+                                        {{ $tagLabel }}
+                                    </span>
+                                @endforeach
+                            </div>
+                        @endif
                     </div>
                 </article>
             @endforeach
 
-            <!-- kategori kosong -->
-            <div class="{{ $stand->menus->isEmpty() ? 'flex' : 'hidden' }} flex-col items-center justify-center py-space-3xl px-gutter text-center" id="empty-state">
-                <div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-space-sm">
-                    <span class="material-symbols-outlined text-[28px]">ramen_dining</span>
+            <!-- Empty State jika hasil filter tidak menemukan menu -->
+            <div id="menu-empty-state" class="hidden flex-col items-center justify-center py-12 px-4 text-center">
+                <p class="text-[13px] text-ink-muted mb-3">
+                    Tidak ada menu dengan tag tersebut pada stan ini.
+                </p>
+                <button type="button"
+                        id="reset-menu-filter"
+                        class="px-4 py-2 rounded-control bg-paper-card border border-paper-line text-ink text-[12.5px] font-semibold hover:border-paper-strong transition-colors">
+                    Tampilkan Semua Menu
+                </button>
+            </div>
+
+            <!-- Empty State jika stan memang belum punya menu -->
+            <div class="{{ $stand->menus->isEmpty() ? 'flex' : 'hidden' }} flex-col items-center justify-center py-14 px-gutter text-center" id="empty-state">
+                <div class="w-12 h-12 rounded-full bg-paper-muted border border-paper-line flex items-center justify-center text-ink-subtle mb-3">
+                    <span class="material-symbols-outlined text-[24px]">ramen_dining</span>
                 </div>
-                <p class="font-title-md text-title-md text-on-surface">Menu Belum Tersedia</p>
-                <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs max-w-xs">
-                    Belum ada pilihan menu dalam kategori ini untuk {{ $stand->nama_stan }} saat ini.
+                <p class="font-display text-[18px] font-bold text-ink">Menu belum tersedia</p>
+                <p class="text-[12.5px] text-ink-muted mt-1 max-w-xs">
+                    Belum ada daftar menu untuk {{ $stand->nama_stan }} saat ini.
                 </p>
             </div>
         </section>
 
-        <!-- Footnote -->
-        <footer class="px-gutter mt-space-xl text-center">
-            <div class="inline-flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm bg-surface-container px-3.5 py-2 rounded-full">
-                <span class="material-symbols-outlined text-[15px] shrink-0">info</span>
-                <span>Daftar harga dapat berubah sewaktu-waktu sesuai ketentuan kantin</span>
+        <!-- Catatan Kaki -->
+        <footer class="px-gutter mt-8">
+            <div class="pt-4 border-t border-dashed border-paper-line text-center">
+                <p class="text-[11.5px] text-ink-subtle">
+                    Harga &amp; stok mengikuti kondisi stan hari ini. Konfirmasi langsung ke penjual bila perlu.
+                </p>
             </div>
         </footer>
     </div>
 </main>
 
-<!-- Modal / Pop-Up Overview Menu -->
-<div id="menu-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-on-surface/50 backdrop-blur-xs transition-opacity duration-200" onclick="closeMenuModal()">
-    <div class="bg-surface-container-lowest w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl overflow-hidden shadow-2xl transform transition-all" onclick="event.stopPropagation()">
-        <!-- Gambar Produk -->
-        <div class="relative w-full h-60 bg-surface-container-high">
+<!-- Modal Detail Menu (Bottom Sheet di Mobile) -->
+<div id="menu-modal"
+     class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-ink/50 backdrop-blur-[2px] transition-opacity duration-200"
+     onclick="closeMenuModal()">
+    <div class="bg-paper-card border border-b-0 sm:border-b border-paper-line w-full sm:max-w-[440px] rounded-t-2xl sm:rounded-2xl overflow-hidden shadow-modal pb-safe sm:pb-0"
+         onclick="event.stopPropagation()">
+        <div class="relative w-full h-60 bg-paper-muted">
             <img id="modal-foto" src="" alt="Preview Menu" class="w-full h-full object-cover">
-            <button type="button" onclick="closeMenuModal()" aria-label="Tutup detail" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface flex items-center justify-center shadow-md hover:bg-surface-container-lowest transition-colors">
+            <button type="button"
+                    onclick="closeMenuModal()"
+                    aria-label="Tutup detail"
+                    class="absolute top-3 right-3 w-9 h-9 rounded-full bg-paper-card/95 border border-paper-line text-ink flex items-center justify-center hover:bg-paper-muted transition-colors">
                 <span class="material-symbols-outlined text-[20px]">close</span>
             </button>
         </div>
 
-        <!-- Konten Detail Lengkap -->
-        <div class="p-space-xl">
-            <div class="flex items-center justify-between gap-2 mb-2">
-                <span id="modal-kategori" class="inline-block px-2.5 py-1 rounded-full bg-surface-container-low text-primary font-label-md text-label-md">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span id="modal-kategori" class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-subtle truncate">
                     Kategori
                 </span>
-                <span id="modal-harga" class="font-headline-md text-headline-md text-primary-container font-bold">
+                <span id="modal-harga" class="text-[19px] font-bold text-chili tabular-nums shrink-0 whitespace-nowrap">
                     Rp 0
                 </span>
             </div>
 
-            <h3 id="modal-nama" class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">
+            <h3 id="modal-nama" class="font-display text-[22px] font-bold text-ink leading-snug">
                 Nama Menu
             </h3>
 
-            <div class="border-t border-surface-container-high pt-3 mt-3">
-                <span class="block font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1">
-                    Deskripsi & Komposisi Menu
+            <div id="modal-tags" class="hidden flex-wrap items-center gap-1.5 mt-2.5"></div>
+
+            <div id="modal-deskripsi-wrap" class="border-t border-dashed border-paper-line pt-3.5 mt-4">
+                <span class="block text-[12px] font-semibold text-ink-subtle mb-1">
+                    Keterangan
                 </span>
-                <p id="modal-deskripsi" class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-                    Deskripsi lengkap menu akan tampil di sini.
-                </p>
+                <p id="modal-deskripsi" class="text-[13.5px] text-ink-muted leading-relaxed"></p>
             </div>
 
-            <div class="mt-6">
-                <button type="button" onclick="closeMenuModal()" class="w-full py-3 rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">
-                    Tutup Detail
+            <div class="mt-5">
+                <button type="button"
+                        onclick="closeMenuModal()"
+                        class="w-full py-2.5 rounded-control bg-paper-muted border border-paper-line text-ink text-[13px] font-semibold hover:bg-paper-line/50 transition-colors">
+                    Tutup
                 </button>
             </div>
         </div>
@@ -197,66 +276,149 @@
 </div>
 
 <script>
-    // 1. Fungsi Filter Kategori
-    function filterCatalog(activeBtn, targetCategory) {
-        const chips = document.querySelectorAll('.filter-chip');
-        chips.forEach(chip => {
-            chip.className = 'filter-chip shrink-0 px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors';
-        });
-        
-        activeBtn.className = 'filter-chip shrink-0 px-4 py-2 rounded-full font-label-lg text-label-lg bg-primary text-on-primary shadow-sm transition-all';
+    // Modal Detail Menu
+    window.openMenuModal = function (el) {
+        const modal = document.getElementById('menu-modal');
+        if (!modal || !el) return;
 
-        const cards = document.querySelectorAll('.menu-card');
-        let visibleCount = 0;
+        const nama = el.getAttribute('data-nama') || 'Nama Menu';
+        const foto = el.getAttribute('data-foto') || '';
+        const deskripsi = (el.getAttribute('data-deskripsi') || '').trim();
+        const tagsRaw = el.getAttribute('data-tags-label') || '';
 
-        cards.forEach(card => {
-            const categoryArray = cardCategory.split(' ');
-            if (targetCategory === 'all' || categoryArray.includes(targetCategory)) {
-                card.classList.remove('hidden');
-                card.classList.add('flex');
-                visibleCount++;
-            } else {
-                card.classList.add('hidden');
-                card.classList.remove('flex');
-            }
-        });
+        const modalFoto = document.getElementById('modal-foto');
+        modalFoto.src = foto;
+        modalFoto.alt = nama;
 
-        const emptyState = document.getElementById('empty-state');
-        if (visibleCount === 0) {
-            emptyState.classList.remove('hidden');
-            emptyState.classList.add('flex');
+        document.getElementById('modal-nama').textContent = nama;
+        document.getElementById('modal-kategori').textContent = el.getAttribute('data-kategori-label') || 'Menu';
+        document.getElementById('modal-harga').textContent = el.getAttribute('data-harga') || 'Rp 0';
+
+        // Render seluruh tag tambahan menu di modal
+        const tagsContainer = document.getElementById('modal-tags');
+        tagsContainer.innerHTML = '';
+        const tags = tagsRaw.split('|').map((t) => t.trim()).filter(Boolean);
+        if (tags.length > 0) {
+            tags.forEach((tag) => {
+                const lower = tag.toLowerCase();
+                const isSpicyOrHot = lower.includes('pedas') || lower.includes('panas');
+                const isSemantic = lower.includes('dingin') || lower.includes('hangat') || lower.includes('manis') || lower.includes('rp');
+                const badge = document.createElement('span');
+                badge.textContent = tag;
+                badge.className = isSpicyOrHot
+                    ? 'px-2 py-0.5 rounded bg-chili-soft text-chili-ink text-[11px] font-semibold'
+                    : (isSemantic
+                        ? 'px-2 py-0.5 rounded bg-mustard-soft text-mustard-ink text-[11px] font-semibold'
+                        : 'px-2 py-0.5 rounded bg-paper-muted text-ink-muted text-[11px] font-medium');
+                tagsContainer.appendChild(badge);
+            });
+            tagsContainer.classList.remove('hidden');
+            tagsContainer.classList.add('flex');
         } else {
-            emptyState.classList.add('hidden');
-            emptyState.classList.remove('flex');
+            tagsContainer.classList.add('hidden');
+            tagsContainer.classList.remove('flex');
         }
-    }
 
-    // 2. Fungsi Modal Overview Menu
-    const modal = document.getElementById('menu-modal');
-
-    function openMenuModal(cardElement) {
-        document.getElementById('modal-nama').textContent = cardElement.getAttribute('data-nama');
-        document.getElementById('modal-kategori').textContent = cardElement.getAttribute('data-kategori-label');
-        document.getElementById('modal-harga').textContent = cardElement.getAttribute('data-harga');
-        document.getElementById('modal-deskripsi').textContent = cardElement.getAttribute('data-deskripsi');
-        document.getElementById('modal-foto').src = cardElement.getAttribute('data-foto');
+        // Sembunyikan blok keterangan bila deskripsi kosong
+        const deskripsiWrap = document.getElementById('modal-deskripsi-wrap');
+        const deskripsiEl = document.getElementById('modal-deskripsi');
+        if (deskripsi !== '') {
+            deskripsiEl.textContent = deskripsi;
+            deskripsiWrap.classList.remove('hidden');
+        } else {
+            deskripsiEl.textContent = '';
+            deskripsiWrap.classList.add('hidden');
+        }
 
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-        document.body.style.overflow = 'hidden'; // Mengunci scroll layar belakang
-    }
+        document.body.classList.add('overflow-hidden');
+    };
 
-    function closeMenuModal() {
+    window.closeMenuModal = function () {
+        const modal = document.getElementById('menu-modal');
+        if (!modal) return;
+
         modal.classList.add('hidden');
         modal.classList.remove('flex');
-        document.body.style.overflow = ''; // Mengembalikan scroll layar belakang
-    }
+        document.body.classList.remove('overflow-hidden');
+    };
 
-    // Tutup modal dengan tombol ESC di keyboard
-    document.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
-            closeMenuModal();
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            window.closeMenuModal();
         }
     });
+
+    // Logika Filter Tag Dinamis Menu Stan
+    (function () {
+        const filterBar = document.getElementById('menu-filter-bar');
+        const filterChips = document.querySelectorAll('.menu-filter-chip');
+        const menuCards = document.querySelectorAll('#menu-container .menu-card');
+        const menuCounter = document.getElementById('menu-counter');
+        const emptyState = document.getElementById('menu-empty-state');
+        const resetBtn = document.getElementById('reset-menu-filter');
+
+        const initialFilter = filterBar?.getAttribute('data-initial-filter') || 'all';
+        const availableKeys = Array.from(filterChips).map((chip) => chip.getAttribute('data-filter'));
+        let activeFilter = availableKeys.includes(initialFilter) ? initialFilter : 'all';
+
+        function setActiveChip(selectedFilter) {
+            filterChips.forEach((chip) => {
+                const isActive = chip.getAttribute('data-filter') === selectedFilter;
+                chip.classList.toggle('bg-mustard', isActive);
+                chip.classList.toggle('text-ink', isActive);
+                chip.classList.toggle('border-mustard', isActive);
+                chip.classList.toggle('font-semibold', isActive);
+                chip.classList.toggle('bg-paper-card', !isActive);
+                chip.classList.toggle('text-ink-muted', !isActive);
+                chip.classList.toggle('border-paper-line', !isActive);
+                chip.classList.toggle('font-medium', !isActive);
+                chip.classList.toggle('hover:border-paper-strong', !isActive);
+                chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+
+        function applyMenuFilter() {
+            let visibleCount = 0;
+
+            menuCards.forEach((card) => {
+                const rawTags = card.getAttribute('data-tags') || '';
+                const cardTags = rawTags.split('|').filter(Boolean);
+                const isMatch = activeFilter === 'all' || cardTags.includes(activeFilter);
+
+                card.classList.toggle('hidden', !isMatch);
+                card.classList.toggle('flex', isMatch);
+                if (isMatch) visibleCount++;
+            });
+
+            if (menuCounter) {
+                menuCounter.textContent = `${visibleCount} menu`;
+            }
+
+            if (emptyState && menuCards.length > 0) {
+                emptyState.classList.toggle('hidden', visibleCount > 0);
+                emptyState.classList.toggle('flex', visibleCount === 0);
+            }
+
+            setActiveChip(activeFilter);
+        }
+
+        filterChips.forEach((chip) => {
+            chip.addEventListener('click', () => {
+                activeFilter = chip.getAttribute('data-filter') || 'all';
+                applyMenuFilter();
+            });
+        });
+
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                activeFilter = 'all';
+                applyMenuFilter();
+            });
+        }
+
+        applyMenuFilter();
+    })();
 </script>
 @endsection

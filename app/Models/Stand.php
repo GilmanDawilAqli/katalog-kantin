@@ -34,18 +34,31 @@ class Stand extends Model
 
     public function getWhatsappUrlAttribute(): ?string
     {
-        if (empty($this->no_wa)) {
+        if (empty(trim((string) $this->no_wa))) {
             return null;
         }
 
-        $nomor = preg_replace('/[^0-9]/', '', $this->no_wa);
+        $nomor = preg_replace('/[^0-9]/', '', (string) $this->no_wa);
 
-        // Ubah awalan 0 menjadi 62 (format internasional WhatsApp)
-        if (str_starts_with($nomor, '0')) {
-            $nomor = '62' . substr($nomor, 1);
+        if ($nomor === '') {
+            return null;
         }
 
-        $pesan = urlencode("Halo {$this->nama_stan}, saya melihat daftar menu di Katalog Kantin dan ingin menanyakan ketersediaan menu.");
+        // Normalisasi berbagai format input nomor Indonesia ke standar 628...
+        if (str_starts_with($nomor, '0')) {
+            $nomor = '62' . substr($nomor, 1);
+        } elseif (str_starts_with($nomor, '8')) {
+            $nomor = '62' . $nomor;
+        } elseif (str_starts_with($nomor, '620')) {
+            $nomor = '62' . substr($nomor, 3);
+        }
+
+        // Validasi awalan seluler Indonesia & panjang wajar nomor (maksimal 15 digit)
+        if (!str_starts_with($nomor, '628') || strlen($nomor) < 10 || strlen($nomor) > 15) {
+            return null;
+        }
+
+        $pesan = rawurlencode("Halo {$this->nama_stan}, saya melihat daftar menu di Katalog Kantin dan ingin menanyakan ketersediaan menu.");
 
         return "https://wa.me/{$nomor}?text={$pesan}";
     }

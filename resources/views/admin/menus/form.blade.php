@@ -1,28 +1,30 @@
 @extends('layouts.app')
 
-@section('title', isset($menu) ? 'Edit Menu - ' . $menu->nama_menu : 'Tambah Menu Baru')
+@section('title', isset($menu) ? 'Edit Menu — ' . $menu->nama_menu : 'Tambah Menu Baru — SIMENKA')
 
 @section('content')
-<header class="sticky top-0 z-40 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-    <div class="h-14 px-gutter flex items-center gap-3 max-w-[640px] mx-auto">
-        <a href="{{ route('admin.menus.index', $stand->id) }}" class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container transition-colors">
+<header class="sticky top-0 z-40 bg-paper-card/95 backdrop-blur-md border-b border-paper-line pt-safe">
+    <div class="h-14 px-gutter flex items-center gap-2 max-w-[640px] mx-auto">
+        <a href="{{ route('admin.menus.index', $stand->id) }}"
+           aria-label="Kembali ke daftar menu"
+           class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-ink hover:bg-paper-muted transition-colors shrink-0">
             <span class="material-symbols-outlined text-[22px]">arrow_back_ios_new</span>
         </a>
         <div class="min-w-0">
-            <h1 class="font-headline-sm text-headline-sm text-on-surface truncate">
+            <h1 class="font-display text-[17px] font-bold text-ink truncate leading-tight">
                 {{ isset($menu) ? 'Edit Menu' : 'Tambah Menu Baru' }}
             </h1>
-            <p class="font-label-sm text-label-sm text-primary truncate">{{ $stand->nama_stan }}</p>
+            <p class="text-[11.5px] font-medium text-ink-subtle truncate">{{ $stand->nama_stan }}</p>
         </div>
     </div>
 </header>
 
-<main class="flex-1 w-full max-w-[640px] mx-auto px-gutter py-6 bg-surface">
+<main class="flex-1 w-full max-w-[640px] mx-auto px-gutter py-5 sm:py-7 bg-paper">
     <form id="menu-form"
-          action="{{ isset($menu) ? route('admin.menus.update', $menu->id) : route('admin.menus.store', $stand->id) }}" 
-          method="POST" 
-          enctype="multipart/form-data" 
-          class="bg-surface-container-lowest rounded-2xl p-space-xl shadow-xs flex flex-col gap-4">
+          action="{{ isset($menu) ? route('admin.menus.update', $menu->id) : route('admin.menus.store', $stand->id) }}"
+          method="POST"
+          enctype="multipart/form-data"
+          class="bg-paper-card border border-paper-line rounded-card p-5 sm:p-6 flex flex-col gap-5">
         @csrf
         @if (isset($menu))
             @method('PUT')
@@ -30,120 +32,182 @@
 
         <!-- Upload Foto Makanan/Minuman -->
         <div>
-            <label class="block font-label-lg text-label-lg text-on-surface mb-2">Foto Produk Menu</label>
+            <label class="block text-[13px] font-medium text-ink mb-2">Foto Produk Menu</label>
             <div class="flex items-center gap-4">
-                <img id="preview-img" 
-                     src="{{ isset($menu) ? $menu->foto_url : 'https://placehold.co/200x200/e7f0eb/005d42?text=Foto+Menu' }}" 
-                     alt="Preview" 
-                     class="w-24 h-24 rounded-xl object-cover bg-surface-container shrink-0">
+                <img id="preview-img"
+                     src="{{ isset($menu) ? $menu->foto_url : 'https://placehold.co/200x200/F2EADB/7A7065?text=Foto+Menu' }}"
+                     alt="Preview foto menu"
+                     class="w-20 h-20 sm:w-24 sm:h-24 rounded-media object-cover bg-paper-muted border border-paper-line shrink-0">
                 <div class="flex-1 min-w-0">
-                    <input type="file" name="foto_menu" accept="image/*" onchange="previewImage(event)"
-                           class="block w-full text-xs text-on-surface-variant file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-primary-fixed file:text-on-primary-fixed hover:file:opacity-90 cursor-pointer">
-                    <p class="font-label-sm text-label-sm text-outline mt-1.5">
-                        Format JPG, PNG, atau WEBP (Maks. 5MB). {{ isset($menu) ? 'Biarkan kosong jika tidak ingin mengganti foto.' : '' }}
+                    <input type="file"
+                           name="foto_menu"
+                           accept="image/*"
+                           onchange="previewImage(event)"
+                           class="block w-full text-[12px] text-ink-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-control file:border file:border-paper-line file:text-[12px] file:font-semibold file:bg-paper-muted file:text-ink hover:file:bg-paper-line/60 file:transition-colors cursor-pointer">
+                    <p class="text-[11.5px] text-ink-subtle mt-1.5 leading-snug">
+                        Rasio 1:1 paling pas untuk kartu. JPG, PNG, atau WEBP (maks. 5MB). {{ isset($menu) ? 'Kosongkan jika foto tidak diganti.' : '' }}
                     </p>
-                    @error('foto_menu') <span class="text-xs text-error block mt-1">{{ $message }}</span> @enderror
+                    @error('foto_menu')
+                        <p class="mt-1.5 px-2.5 py-1.5 rounded-control bg-chili-soft border border-chili/25 text-chili-ink text-[12px] font-medium">
+                            {{ $message }}
+                        </p>
+                    @enderror
                 </div>
             </div>
         </div>
 
+        <div class="border-t border-dashed border-paper-line"></div>
+
         <!-- Nama Menu & Harga -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-                <label class="block font-label-lg text-label-lg text-on-surface mb-1.5">Nama Menu</label>
-                <input type="text" name="nama_menu" value="{{ old('nama_menu', $menu->nama_menu ?? '') }}" required
-                       placeholder="Contoh: Es Teh Manis / Seblak"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/30 transition-all">
-                @error('nama_menu') <span class="text-xs text-error block mt-1">{{ $message }}</span> @enderror
+                <label class="block text-[13px] font-medium text-ink mb-1.5" for="nama_menu">Nama Menu</label>
+                <input type="text"
+                       id="nama_menu"
+                       name="nama_menu"
+                       value="{{ old('nama_menu', $menu->nama_menu ?? '') }}"
+                       required
+                       placeholder="Contoh: Es Teh Manis"
+                       class="w-full px-3.5 py-2.5 rounded-control bg-paper-card border border-paper-line focus:border-ink text-[14px] text-ink placeholder:text-ink-subtle outline-none transition-colors">
+                @error('nama_menu')
+                    <p class="mt-1.5 px-2.5 py-1.5 rounded-control bg-chili-soft border border-chili/25 text-chili-ink text-[12px] font-medium">
+                        {{ $message }}
+                    </p>
+                @enderror
             </div>
 
             <div>
-                <label class="block font-label-lg text-label-lg text-on-surface mb-1.5">Harga (Rp)</label>
-                <input type="number" name="harga" value="{{ old('harga', $menu->harga ?? '') }}" required min="0" step="500"
-                       placeholder="Contoh: 5000"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/30 transition-all">
-                @error('harga') <span class="text-xs text-error block mt-1">{{ $message }}</span> @enderror
+                <label class="block text-[13px] font-medium text-ink mb-1.5" for="harga">Harga</label>
+                <div class="relative flex items-center">
+                    <span class="absolute left-3.5 text-[13px] font-semibold text-ink-subtle pointer-events-none">Rp</span>
+                    <input type="number"
+                           id="harga"
+                           name="harga"
+                           value="{{ old('harga', $menu->harga ?? '') }}"
+                           required
+                           min="0"
+                           step="500"
+                           placeholder="5000"
+                           class="w-full pl-10 pr-3.5 py-2.5 rounded-control bg-paper-card border border-paper-line focus:border-ink text-[14px] font-medium text-ink placeholder:text-ink-subtle tabular-nums outline-none transition-colors">
+                </div>
+                @error('harga')
+                    <p class="mt-1.5 px-2.5 py-1.5 rounded-control bg-chili-soft border border-chili/25 text-chili-ink text-[12px] font-medium">
+                        {{ $message }}
+                    </p>
+                @enderror
             </div>
         </div>
 
-        <!-- 1. KATEGORI UTAMA (MULTI-PILIHAN DARI config/kantin.php) -->
+        <!-- 1. Kategori Utama -->
         <div>
-            <label class="block font-label-lg text-label-lg text-on-surface mb-1.5">
-                Kategori Utama (Acuan Filter) <span class="font-normal text-outline text-xs">(Wajib minimal 1, bisa pilih lebih dari 1)</span>
+            <label class="block text-[13px] font-medium text-ink mb-1.5" for="kategori-input">
+                Kategori Utama <span class="font-normal text-ink-subtle text-[12px]">(Wajib minimal 1, acuan filter)</span>
             </label>
 
             <input type="hidden" name="kategori" id="kategori-hidden" value="{{ old('kategori', $menu->kategori ?? 'Makanan Berat') }}" required>
 
-            <div class="w-full min-h-[46px] px-3 py-2 rounded-xl bg-surface-container-low focus-within:bg-surface-container-lowest focus-within:ring-2 focus-within:ring-primary/30 flex flex-wrap items-center gap-1.5 transition-all cursor-text" onclick="document.getElementById('kategori-input').focus()">
+            <div onclick="document.getElementById('kategori-input').focus()"
+                 class="w-full min-h-[46px] px-3 py-2 rounded-control bg-paper-card border border-paper-line focus-within:border-ink flex flex-wrap items-center gap-1.5 transition-colors cursor-text">
                 <div id="kategori-chips" class="flex flex-wrap items-center gap-1.5"></div>
-                <input type="text" id="kategori-input" 
-                       placeholder="Pilih di bawah atau ketik lalu Enter..." 
-                       class="flex-1 min-w-[160px] bg-transparent text-on-surface font-body-md outline-none py-0.5">
+                <input type="text"
+                       id="kategori-input"
+                       placeholder="Pilih di bawah atau ketik lalu Enter..."
+                       class="flex-1 min-w-[160px] bg-transparent text-[14px] text-ink placeholder:text-ink-subtle outline-none py-0.5">
             </div>
-            @error('kategori') <span class="text-xs text-error mt-1 block">{{ $message }}</span> @enderror
 
-            <!-- Pilihan Kategori Utama dari config/kantin.php -->
-            <div class="flex flex-wrap items-center gap-1.5 mt-2">
-                <span class="font-label-sm text-label-sm text-outline font-semibold mr-1">Pilihan Kategori:</span>
+            <p class="text-[11.5px] text-ink-subtle mt-1.5 leading-snug">
+                Pilih jenis menu terlebih dahulu (mis. Minuman atau Makanan Berat). Tag harga seperti &lt; Rp 10.000 otomatis dipisahkan di modal detail.
+            </p>
+
+            @error('kategori')
+                <p class="mt-1.5 px-2.5 py-1.5 rounded-control bg-chili-soft border border-chili/25 text-chili-ink text-[12px] font-medium">
+                    {{ $message }}
+                </p>
+            @enderror
+
+            <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+                <span class="text-[11.5px] font-medium text-ink-subtle mr-0.5">Pilihan:</span>
                 @foreach (config('kantin.menu_kategori', []) as $katItem)
-                    <button type="button" onclick="kategoriManager.add('{{ $katItem }}')" class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-primary-fixed text-on-surface-variant hover:text-on-primary-fixed font-label-sm text-label-sm transition-colors">
+                    <button type="button"
+                            onclick="kategoriManager.add({{ \Illuminate\Support\Js::from($katItem) }})"
+                            class="px-2.5 py-1 rounded-chip bg-paper-muted border border-paper-line hover:border-paper-strong text-ink-muted hover:text-ink text-[11px] font-medium transition-colors">
                         + {{ $katItem }}
                     </button>
                 @endforeach
             </div>
         </div>
 
-        <!-- 2. TAG TAMBAHAN MENU (MULTI-PILIHAN DARI config/kantin.php) -->
+        <!-- 2. Tag Tambahan Menu -->
         <div>
-            <label class="block font-label-lg text-label-lg text-on-surface mb-1.5">
-                Tag Tambahan Menu <span class="font-normal text-outline text-xs">(Opsional, bisa pilih lebih dari 1)</span>
+            <label class="block text-[13px] font-medium text-ink mb-1.5" for="menu-tag-input">
+                Tag Tambahan Menu <span class="font-normal text-ink-subtle text-[12px]">(Opsional)</span>
             </label>
 
             <input type="hidden" name="label_tag" id="menu-tag-hidden" value="{{ old('label_tag', $menu->label_tag ?? '') }}">
 
-            <div class="w-full min-h-[46px] px-3 py-2 rounded-xl bg-surface-container-low focus-within:bg-surface-container-lowest focus-within:ring-2 focus-within:ring-primary/30 flex flex-wrap items-center gap-1.5 transition-all cursor-text" onclick="document.getElementById('menu-tag-input').focus()">
+            <div onclick="document.getElementById('menu-tag-input').focus()"
+                 class="w-full min-h-[46px] px-3 py-2 rounded-control bg-paper-card border border-paper-line focus-within:border-ink flex flex-wrap items-center gap-1.5 transition-colors cursor-text">
                 <div id="menu-tag-chips" class="flex flex-wrap items-center gap-1.5"></div>
-                <input type="text" id="menu-tag-input" 
-                       placeholder="Pilih tag di bawah atau ketik lalu Enter..." 
-                       class="flex-1 min-w-[160px] bg-transparent text-on-surface font-body-md outline-none py-0.5">
+                <input type="text"
+                       id="menu-tag-input"
+                       placeholder="Pilih tag di bawah atau ketik lalu Enter..."
+                       class="flex-1 min-w-[160px] bg-transparent text-[14px] text-ink placeholder:text-ink-subtle outline-none py-0.5">
             </div>
-            @error('label_tag') <span class="text-xs text-error mt-1 block">{{ $message }}</span> @enderror
 
-            <!-- Rekomendasi Tag Utama -->
+            @error('label_tag')
+                <p class="mt-1.5 px-2.5 py-1.5 rounded-control bg-chili-soft border border-chili/25 text-chili-ink text-[12px] font-medium">
+                    {{ $message }}
+                </p>
+            @enderror
+
             <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
-                <span class="font-label-sm text-label-sm text-outline font-semibold mr-1">Tag Utama:</span>
+                <span class="text-[11.5px] font-medium text-ink-subtle mr-0.5">Tag Utama:</span>
                 @foreach (config('kantin.menu_tags.utama', []) as $tagUtama)
-                    <button type="button" onclick="tagManager.add('{{ $tagUtama }}')" class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed hover:opacity-85 font-label-sm text-label-sm transition-opacity">
+                    <button type="button"
+                            onclick="tagManager.add({{ \Illuminate\Support\Js::from($tagUtama) }})"
+                            class="px-2.5 py-1 rounded-chip bg-mustard-soft border border-mustard/30 hover:border-mustard text-mustard-ink text-[11px] font-semibold transition-colors">
                         + {{ $tagUtama }}
                     </button>
                 @endforeach
             </div>
 
-            <!-- Rekomendasi Tag Lanjutan -->
             <div class="flex flex-wrap items-center gap-1.5 mt-2">
-                <span class="font-label-sm text-label-sm text-outline font-semibold mr-1">Tag Lanjutan:</span>
+                <span class="text-[11.5px] font-medium text-ink-subtle mr-0.5">Tag Lanjutan:</span>
                 @foreach (config('kantin.menu_tags.lanjutan', []) as $tagLanjutan)
-                    <button type="button" onclick="tagManager.add('{{ $tagLanjutan }}')" class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-primary-fixed text-on-surface-variant hover:text-on-primary-fixed font-label-sm text-label-sm transition-colors">
+                    <button type="button"
+                            onclick="tagManager.add({{ \Illuminate\Support\Js::from($tagLanjutan) }})"
+                            class="px-2.5 py-1 rounded-chip bg-paper-muted border border-paper-line hover:border-paper-strong text-ink-muted hover:text-ink text-[11px] font-medium transition-colors">
                         + {{ $tagLanjutan }}
                     </button>
                 @endforeach
             </div>
         </div>
 
-        <!-- Deskripsi Menu -->
+        <!-- Keterangan Menu -->
         <div>
-            <label class="block font-label-lg text-label-lg text-on-surface mb-1.5">Deskripsi & Komposisi (Untuk Pop-up Overview)</label>
-            <textarea name="deskripsi" rows="3" placeholder="Jelaskan bahan utama, topping, atau pilihan penyajian..."
-                      class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/30 transition-all">{{ old('deskripsi', $menu->deskripsi ?? '') }}</textarea>
-            @error('deskripsi') <span class="text-xs text-error block mt-1">{{ $message }}</span> @enderror
+            <label class="block text-[13px] font-medium text-ink mb-1.5" for="deskripsi">
+                Keterangan Menu <span class="font-normal text-ink-subtle text-[12px]">(Opsional, tampil di kartu &amp; modal detail)</span>
+            </label>
+            <textarea id="deskripsi"
+                      name="deskripsi"
+                      rows="3"
+                      placeholder="Jelaskan bahan utama, topping, atau pilihan penyajian..."
+                      class="w-full px-3.5 py-2.5 rounded-control bg-paper-card border border-paper-line focus:border-ink text-[14px] text-ink placeholder:text-ink-subtle outline-none transition-colors leading-relaxed">{{ old('deskripsi', $menu->deskripsi ?? '') }}</textarea>
+            @error('deskripsi')
+                <p class="mt-1.5 px-2.5 py-1.5 rounded-control bg-chili-soft border border-chili/25 text-chili-ink text-[12px] font-medium">
+                    {{ $message }}
+                </p>
+            @enderror
         </div>
 
         <!-- Tombol Aksi -->
-        <div class="flex items-center gap-3 mt-4 pt-4 border-t border-surface-container">
-            <a href="{{ route('admin.menus.index', $stand->id) }}" class="flex-1 py-3 rounded-xl bg-surface-container text-on-surface text-center font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">
+        <div class="flex items-center gap-2.5 mt-1 pt-4 border-t border-dashed border-paper-line">
+            <a href="{{ route('admin.menus.index', $stand->id) }}"
+               class="flex-1 py-2.5 rounded-control bg-paper-card border border-paper-line hover:border-paper-strong text-ink text-center text-[13.5px] font-semibold transition-colors">
                 Batal
             </a>
-            <button type="submit" class="flex-1 py-3 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary-container transition-colors">
+            <button type="submit"
+                    class="flex-1 py-2.5 rounded-control bg-chili hover:bg-chili-dark text-paper-card text-[13.5px] font-semibold transition-colors">
                 {{ isset($menu) ? 'Simpan Perubahan' : 'Simpan Menu' }}
             </button>
         </div>
@@ -152,55 +216,69 @@
 
 <script>
     function previewImage(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
         const reader = new FileReader();
-        reader.onload = function() {
+        reader.onload = function () {
             document.getElementById('preview-img').src = reader.result;
         };
-        if (event.target.files[0]) {
-            reader.readAsDataURL(event.target.files[0]);
-        }
+        reader.readAsDataURL(file);
     }
 
-    // Fungsi Reusable untuk Mengelola Multi-Chip Input
-    function createChipManager(hiddenId, inputId, chipsId, isSecondaryStyle = false) {
+    // Pengelola multi-chip aman (memakai textContent agar teks bertanda '<' tidak rusak)
+    function createChipManager(hiddenId, inputId, chipsId, isSecondaryStyle) {
         const hiddenInput = document.getElementById(hiddenId);
         const textInput = document.getElementById(inputId);
         const chipsContainer = document.getElementById(chipsId);
 
         let items = hiddenInput.value
             .split(',')
-            .map(t => t.trim())
-            .filter(t => t.length > 0);
+            .map((t) => t.trim())
+            .filter((t) => t.length > 0);
+
+        function getBadgeClass(item) {
+            if (!isSecondaryStyle) {
+                return 'bg-mustard text-ink border border-mustard font-semibold';
+            }
+            const lower = item.toLowerCase();
+            if (lower.includes('pedas') || lower.includes('panas')) {
+                return 'bg-chili-soft text-chili-ink border border-chili/25 font-semibold';
+            }
+            if (lower.includes('dingin') || lower.includes('hangat') || lower.includes('manis') || lower.includes('rp')) {
+                return 'bg-mustard-soft text-mustard-ink border border-mustard/30 font-semibold';
+            }
+            return 'bg-paper-muted text-ink border border-paper-strong font-medium';
+        }
 
         function render() {
             chipsContainer.innerHTML = '';
             items.forEach((item, index) => {
-                let badgeClass = 'bg-primary text-on-primary';
-                if (isSecondaryStyle) {
-                    const lower = item.toLowerCase();
-                    badgeClass = (lower.includes('pedas') || lower.includes('panas'))
-                        ? 'bg-secondary text-on-secondary'
-                        : 'bg-tertiary text-on-tertiary';
-                }
-
                 const chip = document.createElement('span');
-                chip.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${badgeClass} font-label-sm text-label-sm shadow-2xs`;
-                chip.innerHTML = `
-                    <span>${item}</span>
-                    <button type="button" class="opacity-80 hover:opacity-100 focus:outline-none leading-none font-bold ml-0.5">&times;</button>
-                `;
-                chip.querySelector('button').addEventListener('click', () => {
+                chip.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-chip text-[11.5px] ${getBadgeClass(item)}`;
+
+                const label = document.createElement('span');
+                label.textContent = item;
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.setAttribute('aria-label', 'Hapus ' + item);
+                removeBtn.className = 'opacity-70 hover:opacity-100 focus:outline-none leading-none font-bold';
+                removeBtn.textContent = '×';
+                removeBtn.addEventListener('click', () => {
                     items.splice(index, 1);
                     render();
                 });
+
+                chip.appendChild(label);
+                chip.appendChild(removeBtn);
                 chipsContainer.appendChild(chip);
             });
             hiddenInput.value = items.join(', ');
         }
 
         function add(rawText) {
-            const clean = rawText.replace(/,/g, '').trim();
-            if (clean && !items.some(t => t.toLowerCase() === clean.toLowerCase())) {
+            const clean = String(rawText).replace(/,/g, '').trim();
+            if (clean && !items.some((t) => t.toLowerCase() === clean.toLowerCase())) {
                 items.push(clean);
                 render();
             }
@@ -218,7 +296,12 @@
         });
 
         render();
-        return { add, flush: () => { if (textInput.value.trim() !== '') add(textInput.value); } };
+        return {
+            add,
+            flush: () => {
+                if (textInput.value.trim() !== '') add(textInput.value);
+            }
+        };
     }
 
     const kategoriManager = createChipManager('kategori-hidden', 'kategori-input', 'kategori-chips', false);
